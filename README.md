@@ -30,6 +30,8 @@ Start with a stock CPU run. Compare convergence, budgets, heads and observations
 
 Click `GPL-3.0-only` under the application name to read the license and third-party notices.
 
+Hover over a calibration or auto-tuning field, its label or a checkbox to see a short explanation. Press **F1** in a field to show the same help. Press **Esc** to dismiss it. The title bar and Windows taskbar use the MS GEO logo.
+
 ## Working safely
 
 - Use trusted inputs on a private machine. A calibration script can execute commands with your account privileges. Read the BAT/CMD and its dependencies before explicitly enabling it. Keep PEST_HP ports private.
