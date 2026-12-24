@@ -1,5 +1,7 @@
 # Additional numerical checks · 24 December 2026
 
+The [original five-year DISV benchmark](../benchmarks/README.md) is available separately. It uses monthly recharge and a steady-state initialization. The two 480,000-cell cases below are different tests.
+
 Experiments on Windows x64 with MODFLOW 6.8.2, PEST++ IES 5.2.25, AMD Ryzen 9 9950X and one RTX 3070 Ti (8 GiB). Each timing below is from one completed run per configuration. All data are synthetic. [Numerical summary](benchmark_2026-12-24.json) · [Unconfined assembly audit](VALIDATION.md#transient-disv)
 
 ## Direct simulation with variable elevations

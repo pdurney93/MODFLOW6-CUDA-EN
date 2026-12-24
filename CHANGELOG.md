@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 · Original five-year DISV model
+
+[Download the benchmark and compare two runs](benchmarks/README.md). The ZIP contains the 11 unchanged inputs from the original 480,000-cell CPU and GPU runs. SHA-256 checksums cover the ZIP and each input. The optional Python script compares all 61 saved states and checks the printed water budgets.
+
 ## 2026-12-24 · Experimental GeForce RTX 50 support
 
 - The Windows installer detects the first visible GPU. A fresh installation selects PyTorch 2.11.0 with CUDA 12.8 for RTX 50 and retains the CUDA 12.1 default for RTX 20–40. If the installed PyTorch version conflicts, setup stops and preserves the existing environment.

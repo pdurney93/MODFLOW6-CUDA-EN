@@ -2,6 +2,8 @@
 
 **24 December 2026** · [What changed](CHANGELOG.md) · [PEST++ IES setup](docs/IES.md) · [New benchmarks](docs/BENCHMARKS.md)
 
+**Original 480,000-cell DISV benchmark** · [Download the five-year model (ZIP, 9.28 MB)](https://github.com/vmatom/MODFLOW6-CUDA-EN/raw/main/benchmarks/DISV_480k_5years.zip) · [Run instructions and CPU/GPU comparison](benchmarks/README.md)
+
 **Experimental support for NVIDIA GeForce RTX 50 Series.** In a fresh folder, `Start.cmd` selects CUDA 12.8 for RTX 50. All three kernels compiled for `sm_120`. Numerical tests and timings used an RTX 3070 Ti. Accuracy and performance on RTX 50 hardware remain unverified. [Run the RTX 50 checks](docs/RTX50.md).
 
 The update adds CUDA matrix assembly for supported unconfined DISV cells and an optional PEST++ IES window. Two different synthetic 480,000-cell tests ran on a Ryzen 9 9950X and an RTX 3070 Ti.
@@ -17,7 +19,7 @@ The first row is one forward simulation. The second uses a four-agent research r
 
 An experimental Windows application for running MODFLOW 6 simulations, comparing groundwater heads with the stock CPU solver and calibrating models with local PEST_HP agents or PEST++ IES. A small set of Fortran patches connects MODFLOW to a double-precision CUDA solver through callbacks. The application is independent of USGS, the PEST authors and NVIDIA.
 
-**Source preview.** This repository contains Python, C and CUDA sources, a patch set and build scripts. It requires local dependencies and your own model. Original contributions are licensed under [GNU GPL version 3 only](LICENSE) (`GPL-3.0-only`). See [license scope](LICENSING.md).
+**Source preview.** This repository contains Python, C and CUDA sources, a patch set and build scripts. The application requires local dependencies. A synthetic model is included. Original contributions are licensed under [GNU GPL version 3 only](LICENSE) (`GPL-3.0-only`). See [license scope](LICENSING.md).
 
 **[How it works and preliminary results](docs/OVERVIEW.md)** · A prototype reduced runtime from 473.44 s to 25.05 s in one 480,000-cell DISV simulation. The CPU was faster on a small grid. A separate PEST_HP benchmark on a different DIS6 model took 28% less time for the parameter perturbations. Agent counts, MODFLOW versions and output settings differed. The test stopped before parameter optimization.
 
@@ -40,7 +42,7 @@ An experimental Windows application for running MODFLOW 6 simulations, comparing
 
 Use `Check.cmd` for diagnostics. See [installation details](docs/BUILD.md) for the cache, repair, manual setup and model-specific tools. Open **Forward simulation** to select a local `mfsim.nam`. For calibration also select the corresponding PST, review parameters and run the input check.
 
-Start with a stock CPU run. Compare convergence, budgets, heads and observations before relying on GPU results. On small cases startup and transfers can dominate. The [reproducible tests](docs/VALIDATION.md) include timings and accuracy, with no model files committed.
+Start with a stock CPU run. Compare convergence, budgets, heads and observations before relying on GPU results. On small cases startup and transfers can dominate. The [reproducible tests](docs/VALIDATION.md) include timings and accuracy for generated cases.
 
 Click `GPL-3.0-only` under the application name to read the license and third-party notices.
 

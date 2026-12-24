@@ -44,7 +44,7 @@ The eight-layer DISV grid had 480,000 cells, of which 475,056 were active. A ste
 
 All 11 inputs matched byte for byte. Timing covered the simulation process and excluded copying input files. Stock MODFLOW 6.8.2 and a separate experimental build of the same version used different compilers and solvers. The GPU solved 61 linear systems. The log recorded 122 assembly calls for intercell flow (NPF) and 120 for changes in storage. The solver built a six-level hierarchy once.
 
-The 18.9× speedup comes from a single pair of runs. The source archive includes a [small DISV test](VALIDATION.md). It does not include the five-year model. On a small problem, interpreter startup, CUDA initialization and data transfers can cost more time than the GPU saves on the solve.
+The 18.9× speedup comes from a single pair of runs. The source archive includes a [small DISV test](VALIDATION.md). The [original five-year model and comparison script](../benchmarks/README.md) are also available. On a small problem, interpreter startup, CUDA initialization and data transfers can cost more time than the GPU saves on the solve.
 
 ### Time to compute one Jacobian
 
