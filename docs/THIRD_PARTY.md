@@ -1,5 +1,7 @@
 # Third-party component review
 
+PEST++ IES is optional. Tests used a separately installed pestpp-ies.exe 5.2.25. The installer does not download or distribute it. FloPy 3.9.5 is an optional dependency for the synthetic generators.
+
 Reviewed 2026-12-23 for a **source-only** repository. This engineering inventory describes evidence and publication decisions. It is not a legal opinion or blanket clearance for a portable distribution. No executable, DLL, Python environment, compiler, vendor ZIP, external manual or user model is supplied. The [GPL-3.0-only license for original contributions](../LICENSING.md) preserves the separate terms of third-party components.
 
 ## MODFLOW 6 and native build

@@ -1,5 +1,7 @@
 # Reproducing the source checks and small numerical tests
 
+[24 December 2026 · Numerical results, hardware and limitations](BENCHMARKS.md) · [Generating the examples and running IES checks](IES.md)
+
 The offline check uses Python 3.11 without a GPU or model files.
 
 ```bat
@@ -31,3 +33,19 @@ Each wall time is the application-reported model process duration for a single r
 The launcher and all four feature dialogs opened on the test system. Each DIS6 calibration ran one iteration with two agents and two active parameters using PEST_HP 18.46. Six CUDA model calls were recorded per run. The test confirmed the parameter snapshot and a template export with a new simulation name file and well input. It does not establish calibration convergence. The particle kernel compiled via NVRTC and loaded on the GPU.
 
 This pass did not validate a new PEST_HP version, PLPROC pipelines, numerical particle paths, transport, a full tuning sweep or large production workloads. Always check independent reference results for your model.
+
+<a id="transient-disv"></a>
+
+## Unconfined DISV benchmark
+
+[24 December 2026 results](../CHANGELOG.md). Use a separate Python 3.11 environment with FloPy 3.9.5 and NumPy to create the inputs. Each target directory must be new. Run commands from the project root after setup.
+
+```bat
+py -3.11 tests\make_transient.py .test-runs\audit60
+py -3.11 tests\make_transient.py .test-runs\full10000 --steps 10000
+.venv\Scripts\python.exe tests\test_transient.py
+```
+
+Open the generated mfsim.nam in the forward simulation window. To audit 60 steps, set `MF6_AUDIT_WET=1` in a command prompt and run `Start.cmd` from that prompt. Inspect `assembly.unconfined` in cuda.json. The reference run produced 125 checks with zero maximum error in the matrix and right-hand side. Clear the variable before timing.
+
+For the full benchmark, run the same input on CPU and in two GPU sessions. Start one GPU session with `MF6_WET_ASSEMBLY=0` and the other with `MF6_WET_ASSEMBLY=1`. Leave `MF6_TRANSIENT_PCG` enabled (default). Restart the application after each change. Compare wall_seconds in result.json, all 101 saved head fields and 10,000 daily budgets. Check the actual assembly and solver counters in cuda.json. The two GPU runs should use the same solver. A fallback changes the comparison.

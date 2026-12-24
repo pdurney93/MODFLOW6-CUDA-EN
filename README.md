@@ -1,8 +1,19 @@
 # MODFLOW 6 CUDA · PEST GPU
 
+**24 December 2026** · [What changed](CHANGELOG.md) · [PEST++ IES setup](docs/IES.md) · [New benchmarks](docs/BENCHMARKS.md)
+
+The update adds CUDA matrix assembly for supported unconfined DISV cells and an optional PEST++ IES window. Two different synthetic 480,000-cell tests ran on a Ryzen 9 9950X and an RTX 3070 Ti.
+
+| Test | CPU | GPU-assisted | CPU / GPU |
+| --- | ---: | ---: | ---: |
+| Confined flow, variable elevations, 113 days | 600.59 s | 42.72 s | 14.06× |
+| 60-day IES, 20 parameters, 72 simulations per backend | 2,246.83 s | 1,037.94 s | 2.16× |
+
+The first row is one forward simulation. The second uses a four-agent research runner with a separate process per realization. The GUI runs one realization at a time. These are individual measurements.
+
 [Build on Windows](docs/BUILD.md) · [Test results](docs/VALIDATION.md) · [Third-party notices](docs/THIRD_PARTY.md)
 
-An experimental Windows application for running MODFLOW 6 simulations, comparing groundwater heads with the stock CPU solver and calibrating models with local PEST_HP agents. A small set of Fortran patches connects MODFLOW to a double-precision CUDA solver through callbacks. The application is independent of USGS, the PEST authors and NVIDIA.
+An experimental Windows application for running MODFLOW 6 simulations, comparing groundwater heads with the stock CPU solver and calibrating models with local PEST_HP agents or PEST++ IES. A small set of Fortran patches connects MODFLOW to a double-precision CUDA solver through callbacks. The application is independent of USGS, the PEST authors and NVIDIA.
 
 **Source preview.** This repository contains Python, C and CUDA sources, a patch set and build scripts. It requires local dependencies and your own model. Original contributions are licensed under [GNU GPL version 3 only](LICENSE) (`GPL-3.0-only`). See [license scope](LICENSING.md).
 
@@ -13,6 +24,7 @@ An experimental Windows application for running MODFLOW 6 simulations, comparing
 | Workflow | Computation | Main limits |
 | --- | --- | --- |
 | Forward simulation | Stock MF6 and IMS on CPU, or a locally built MF6 DLL with CUDA linear solves | One GWF model with DIS6 or DISV. Optional single GWT with a separate IMS. GPU coupling requires DIS6 without BUY, VSC or FMI. |
+| PEST++ IES | Sequential CPU and GPU comparisons, forecasts and best-model export | Requires a separate pestpp-ies.exe. See [supported inputs](docs/IES.md). |
 | PEST calibration | PEST_HP coordinates agents on CPU. The model solver uses CUDA. | Classic text PST. DIS6 supports concurrent batches of linear systems. DISV uses individual GPU jobs with a concurrency limit. |
 | Auto-tuning | Times a generated workload or a small sample of the selected model | Requires one visible NVIDIA GPU with telemetry. Apply the suggestion manually and check it on your workload. |
 | Export | Recreates input files from parameters, templates and supported PLPROC steps | Requires a matching PST and PAR. A Jacobian-only run does not estimate new parameters. |
