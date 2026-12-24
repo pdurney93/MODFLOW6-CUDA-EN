@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 · Experimental GeForce RTX 50 support
+
+- The Windows installer detects the first visible GPU. A fresh installation selects PyTorch 2.11.0 with CUDA 12.8 for RTX 50 and retains the CUDA 12.1 default for RTX 20–40. If the installed PyTorch version conflicts, setup stops and preserves the existing environment.
+- The loader checks driver compatibility, the NVRTC version and target architecture. Forward runs record the GPU and runtime in `cuda.json`.
+- The particle tracking, unconfined matrix assembly and transient PCG kernels compiled to PTX and CUBIN for `sm_120`. Numerical tests ran on an RTX 3070 Ti. **Execution, numerical accuracy and speed on an actual RTX 50 are still unverified.**
+- [Run Verify-RTX50.cmd](docs/RTX50.md) after setup. It checks the device before running the examples. These checks do not measure speedup on a large model or test PEST++ IES on RTX 50.
+
 ## 2026-12-24 · Ensemble calibration and additional DISV tests
 
 ### Added

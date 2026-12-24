@@ -11,7 +11,7 @@ exit /b 0
 set "MF6_PY=.venv\Scripts\python.exe"
 if exist "%MF6_PY%" goto run
 echo [1/5] Preparing a private Python 3.11 environment...
-echo First installation downloads about 3.06 GB. Start again if interrupted.
+echo First install downloads 3.06 GB or 3.36 GB depending on the GPU.
 if not exist "%MF6_DOWNLOADS%\" mkdir "%MF6_DOWNLOADS%" || exit /b 1
 set "MF6_ARCHIVE=%MF6_DOWNLOADS%\python.tar.gz"
 set "MF6_PY=.bootstrap\python\python.exe"

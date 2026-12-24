@@ -1,14 +1,16 @@
 # Building and running on Windows x64
 
+**Experimental support for GeForce RTX 50.** Verification on an actual RTX 50 is pending. [How to test](RTX50.md) For an offline RTX 50 setup replace the torch and SymPy files in the cache list with all three entries from [cu128.json](../tools/cu128.json).
+
 Use a trusted source checkout in a short writable ASCII path without spaces. Keep the source ZIP, models and working directories separate. For automatic installation use `Start.cmd`. The older `Setup.cmd` and `Build.cmd` commands remain available for manual installation.
 
 ## Automatic installation
 
 Open `Start.cmd` on Windows x64 with the built-in `curl.exe`, `tar.exe` and Windows PowerShell. Setup runs as the current user and leaves system PATH, Python and drivers unchanged. Keep the console open until the application starts. The console shows download and build progress. Starting with Python package installation, details go to `.bootstrap/install.log`.
 
-- For a new environment the launcher uses a private [CPython 3.11.18 with Tk](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) in `.bootstrap`. Packages from PyPI and [PyTorch for CUDA 12.1](https://pytorch.org/get-started/previous-versions/) go into `.venv`. The DLL build uses a temporary [WinLibs GCC and GFortran 16.2.0](https://github.com/brechtsanders/winlibs_mingw/releases/tag/16.2.0posix-23.1.3-14.0.0-ucrt-r3) toolchain.
+- For a new environment the launcher uses a private [CPython 3.11.18 with Tk](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) in `.bootstrap`. Packages from PyPI and [PyTorch for CUDA 12.1 or 12.8](https://pytorch.org/get-started/previous-versions/) go into `.venv`. The DLL build uses a temporary [WinLibs GCC and GFortran 16.2.0](https://github.com/brechtsanders/winlibs_mingw/releases/tag/16.2.0posix-23.1.3-14.0.0-ucrt-r3) toolchain.
 - The installer fetches MODFLOW 6.8.2, PEST 18.8, PEST_HP 18.7 and PLPROC directly from their publishers. It extracts eight specific programs to `bin`. A recognized PEST_HP 18.46 pair is preserved. Unknown executables stop setup and remain untouched. Model-specific tools such as ZoneBudget must be supplied separately.
-- Initial downloads total 3.06 GB. Allow about 12 GB on a single drive, or 6 GB for the project, 3.5 GB for downloads and 2 GB for temporary build files on separate drives. Models and agent workspaces need additional space.
+- Initial downloads total 3.06–3.36 GB. Allow about 14 GB on a single drive, or 8 GB for the project, 3.5 GB for downloads and 2 GB for temporary build files on separate drives. Models and agent workspaces need additional space.
 - Downloads are cached in `%LOCALAPPDATA%\MODFLOW6-CUDA\downloads`. Override with `MF6_DOWNLOADS`. Set `MF6_OFFLINE=1` to forbid network downloads. To reuse a cache, copy the files listed in the [download manifest](../tools/downloads.json). Each archive and wheel is verified against its SHA-256 digest. If an upstream file changes, check the source and test the new version before updating the digest.
 - Use `Start.cmd --setup-only` to prepare the installation without opening the GUI, `Start.cmd --repair` to reinstall Python packages and recheck components, or `Start.cmd --manual` for an existing manual setup without automatic installation. Keep the installed virtual environment at its original location.
 - GPU use requires an NVIDIA driver installed separately. Missing Visual C++ system libraries may require [Microsoft's installer](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). If the CUDA check fails, use `Check.cmd` before GPU runs. CPU forward simulation works without an NVIDIA GPU.
@@ -16,7 +18,7 @@ Open `Start.cmd` on Windows x64 with the built-in `curl.exe`, `tar.exe` and Wind
 ## Manual installation
 
 1. Install [CPython 3.11 x64](https://www.python.org/downloads/windows/) with Tcl/Tk, pip and the Windows launcher. Install a 64-bit MinGW-w64 distribution with GCC and GFortran. The local test used GCC/GFortran 16.2.0 UCRT, Meson 1.13.0 and Ninja 1.13.2. Check `where gcc`, `where gfortran` and `py -3.11 --version` in Command Prompt.
-2. For GPU use, install an NVIDIA driver compatible with [PyTorch 2.5.1 for CUDA 12.1](https://pytorch.org/get-started/previous-versions/). The particle kernel uses the Windows NVRTC library in that wheel. A different wheel layout can break its loader. If Windows requires Visual C++ runtime files, use [Microsoft's installer](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
+2. For GPU use, install an NVIDIA driver compatible with [the selected PyTorch build for CUDA 12.1 or 12.8](https://pytorch.org/get-started/previous-versions/). The particle kernel uses the Windows NVRTC library in that wheel. A different wheel layout can break its loader. If Windows requires Visual C++ runtime files, use [Microsoft's installer](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist).
 3. Download [the upstream tag ZIP](https://github.com/MODFLOW-ORG/modflow6/archive/refs/tags/6.8.2.zip). The expected archive SHA-256 is `564600bc170a24484e6431ded75db4b4c9f0f736e6584801dd3b23d51cf8a169`. The tested ZIP carries commit ID `cea8ddbc4028b38ab572318602bb1dc4ce36408b`. The release asset containing Windows executables is a different file. If the digest changes, verify archive origin and review the source diff before changing the pin.
 4. Close applications using these DLLs. Run the following from the project root in Command Prompt. Both steps can also be combined as `Setup.cmd "..\modflow6-6.8.2.zip"`.
 
@@ -25,7 +27,7 @@ Setup.cmd
 Build.cmd "..\modflow6-6.8.2.zip"
 ```
 
-The setup scripts use the tested Python package versions, including a CUDA-enabled torch wheel. To recreate the steps manually in a new checkout, use the following commands.
+Setup.cmd selects the same pinned packages as Start.cmd. The raw pip commands below only apply to the older cu121 profile. For RTX 50 use Start.cmd or Setup.cmd in a fresh folder.
 
 ```bat
 py -3.11 -m venv .venv

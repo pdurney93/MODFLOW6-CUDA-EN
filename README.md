@@ -2,6 +2,8 @@
 
 **24 December 2026** · [What changed](CHANGELOG.md) · [PEST++ IES setup](docs/IES.md) · [New benchmarks](docs/BENCHMARKS.md)
 
+**Experimental support for NVIDIA GeForce RTX 50 Series.** In a fresh folder, `Start.cmd` selects CUDA 12.8 for RTX 50. All three kernels compiled for `sm_120`. Numerical tests and timings used an RTX 3070 Ti. Accuracy and performance on RTX 50 hardware remain unverified. [Run the RTX 50 checks](docs/RTX50.md).
+
 The update adds CUDA matrix assembly for supported unconfined DISV cells and an optional PEST++ IES window. Two different synthetic 480,000-cell tests ran on a Ryzen 9 9950X and an RTX 3070 Ti.
 
 | Test | CPU | GPU-assisted | CPU / GPU |
@@ -33,7 +35,7 @@ An experimental Windows application for running MODFLOW 6 simulations, comparing
 ## Getting started
 
 1. Extract the project into a short, writable ASCII path without spaces on Windows x64. You need an internet connection for the first installation and a compatible NVIDIA driver for GPU workloads.
-2. Double-click `Start.cmd`. The installer downloads about 3.06 GB, verifies checksums, prepares a private Python runtime, installs CUDA PyTorch, MODFLOW 6 and the PEST tools, then builds the native libraries. Allow about 12 GB of free space if the project, cache and temporary files share a drive.
+2. Double-click `Start.cmd`. The installer downloads about 3.06–3.36 GB, verifies checksums, prepares a private Python runtime, installs CUDA PyTorch, MODFLOW 6 and the PEST tools, then builds the native libraries. Allow about 14 GB of free space if the project, cache and temporary files share a drive.
 3. Wait for the application to open. Subsequent launches work offline when the installation is complete. If interrupted, open the same file again. Progress appears in the console and in `.bootstrap/install.log`.
 
 Use `Check.cmd` for diagnostics. See [installation details](docs/BUILD.md) for the cache, repair, manual setup and model-specific tools. Open **Forward simulation** to select a local `mfsim.nam`. For calibration also select the corresponding PST, review parameters and run the input check.

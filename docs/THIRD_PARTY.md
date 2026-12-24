@@ -50,3 +50,8 @@ Inspected installed package metadata, license files and native library names in 
 | packaging 26.0, typing_extensions 4.15.0 | Apache-2.0 OR BSD-2-Clause for packaging. PSF-2.0 for typing_extensions. |
 
 The legacy PETSc branch is not selected by the supported Windows GUI. This review does not cover optional PETSc builds, third-party model commands, a new set of wheels or an independently assembled installer. Recheck those artifacts separately.
+
+
+## Additional downloads for cu128
+
+The source archive contains only download instructions for these dependencies. See the terms of [PyTorch 2.11.0](https://github.com/pytorch/pytorch/blob/v2.11.0/LICENSE), [CUDA 12.8](https://docs.nvidia.com/cuda/archive/12.8.1/eula/index.html), [SymPy 1.14](https://pypi.org/project/sympy/1.14.0/) and [setuptools 80.10.2](https://pypi.org/project/setuptools/80.10.2/).
