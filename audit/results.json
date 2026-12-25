@@ -1,0 +1,93 @@
+{
+  "audited_repository": "pdurney93/MODFLOW6-CUDA-EN",
+  "audited_commit": "00540a2dba2da973cc2048ddc06f077f042bfe16",
+  "upstream_commit_at_inspection": "00540a2dba2da973cc2048ddc06f077f042bfe16",
+  "gpu_executed": false,
+  "pest_executables_executed": false,
+  "measured": {
+    "offline_source_check": "pass",
+    "cuda_profile_tests": {"passed": 5, "failed": 0},
+    "transient_host_tests": {"passed": 3, "skipped_requires_cuda": 5},
+    "offline_ies_tests": {
+      "passed": 9,
+      "note": "Ran with Windows-only import and file-attribute shims; no PEST++ or MODFLOW execution"
+    },
+    "benchmark_zip_and_inputs": {"zip_sha256_ok": true, "all_11_input_hashes_ok": true},
+    "native_build": {
+      "compiler": "GFortran 12.2.0 on Linux",
+      "source_sha256": "564600bc170a24484e6431ded75db4b4c9f0f736e6584801dd3b23d51cf8a169",
+      "patches_applied": 7,
+      "build": "pass",
+      "note": "Integration check only; supported target is Windows x64 MinGW/GCC 16.2.0"
+    },
+    "flow_transport_cpu_callback": {
+      "steps": 12,
+      "values_per_field": 1440,
+      "max_head_difference": 1.8617996033754025e-11,
+      "max_concentration_difference": 2.8085337541117954e-08,
+      "max_callback_residual": 4.209364962842743e-08
+    },
+    "wet_kernel_cpu_wrapper": {
+      "callbacks": 10,
+      "fortran_audit_checks": 10,
+      "max_matrix_error": 0.0,
+      "max_rhs_error": 0.0,
+      "max_head_difference": 3.753754640456464e-09,
+      "max_solution_residual": 2.9558577807620168e-12,
+      "note": "Actual wet_assembly.cu source executed serially on CPU; not a CUDA device test"
+    },
+    "nvrtc_offline_compile": {
+      "version": "12.8",
+      "targets": ["sm_86", "sm_120"],
+      "formats": ["PTX", "CUBIN"],
+      "kernels": ["particle_track", "wet_assembly", "transient_pcg"],
+      "result": "all pass"
+    },
+    "v_cycle_host": {"n": 1024, "updates": 3, "max_true_residual": 6.827177712054322e-14},
+    "batch_host": {
+      "systems_per_batch": 2,
+      "updates": 3,
+      "iterations_per_system": 16,
+      "max_true_residual": 7.815970093361102e-14
+    }
+  },
+  "counterexamples": {
+    "four_cell_native_scale": {
+      "model": "1D 4-cell DIS6, K=1e-11, CHD heads 10 and 0, initial head 50",
+      "ims": {"OUTER_DVCLOSE": 1e-07, "INNER_DVCLOSE": 1e-12, "INNER_RCLOSE": 1e-10,
+              "INNER_MAXIMUM": 1000, "LINEAR_ACCELERATION": "CG"},
+      "native_reference_heads": [10.0, 6.666666690327155, 3.33333335881386, 0.0],
+      "callback_heads": [10.0, 50.0, 50.0, 0.0],
+      "callback_iterations": 0,
+      "callback_residual_inf": 5e-9,
+      "both_listings_normal": true,
+      "max_internal_head_error_m": 46.66666664118614,
+      "note": "Native reference and external SciPy callback; shared skip and residual logic also used by CUDA callback"
+    },
+    "scaled_solver_cpu_emulation": {
+      "system": "1000-row tridiagonal SPD, scale=1e-9, off-diagonal=-scale, diagonal=2.2*scale",
+      "target_abs_tolerance": 1e-7,
+      "pcg": {
+        "iterations": 8,
+        "residual_inf": 6.755459528573547e-09,
+        "max_solution_error": 10.777876800549198,
+        "rms_solution_error": 3.71882696444225
+      },
+      "bicgstab_fast_false": {
+        "iterations": 5,
+        "residual_inf": 6.783280327087158e-09,
+        "max_solution_error": 24.568563578351416,
+        "rms_solution_error": 8.621580466170478
+      },
+      "note": "Actual torch_solver algorithms on CPU tensors with GPU copy semantics; not CUDA execution"
+    },
+    "listing_acceptance": {
+      "phrase": "FAILED TO MEET SOLVER CONVERGENCE CRITERIA",
+      "forward_verify_status": "done",
+      "forward_verify_message": "Normal termination. Budgets verified.",
+      "pest_cuda_accepted_failure_and_42_5_percent_budget": true,
+      "worker_accepted_and_set_idle": true,
+      "note": "Controlled simulated solver outputs testing acceptance code paths"
+    }
+  }
+}
